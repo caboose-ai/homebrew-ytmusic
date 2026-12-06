@@ -72,6 +72,14 @@ The layout:
 
 The version lives in `VERSION` and is written into `Info.plist` at build time.
 
+CI (`.github/workflows/build.yml`) builds the bundle on macOS for every push to
+main and every pull request.
+
+To release: bump `VERSION`, merge, tag `vX.Y.Z` on main and push the tag. Then
+point `url` in `Formula/ytmusic.rb` at the new tag's tarball, set `sha256` to
+`curl -fsSL <url> | shasum -a 256`, and check it with
+`brew reinstall --build-from-source ytmusic && brew test ytmusic`.
+
 ## Limitations
 
 - This is an unofficial wrapper. It is not affiliated with or endorsed by Google or YouTube.
