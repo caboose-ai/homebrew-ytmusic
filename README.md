@@ -76,6 +76,25 @@ The layout:
 
 The version lives in `VERSION` and is written into `Info.plist` at build time.
 
+CI (`.github/workflows/build.yml`) builds the bundle on macOS for every push to
+main and every pull request.
+
+To release: bump `VERSION`, merge, tag `vX.Y.Z` on main and push the tag. Then,
+in the tap checkout (`cd "$(brew --repository caboose-ai/ytmusic)"`), point `url`
+in `Formula/ytmusic.rb` at the new tag's tarball and set `sha256` from a
+download saved to a file, so a failed download stops instead of hashing nothing:
+
+```bash
+curl -fsSLo /tmp/ytmusic.tar.gz https://github.com/caboose-ai/homebrew-ytmusic/archive/refs/tags/vX.Y.Z.tar.gz \
+  && shasum -a 256 /tmp/ytmusic.tar.gz
+```
+
+A hash starting `e3b0c442` is the hash of an empty file, so the download failed.
+Check the formula with `brew reinstall --build-from-source ytmusic && brew test ytmusic`
+(quit the app first), then commit and push the formula change. `brew reinstall`
+builds whatever is in the tap checkout, so if you edit in another clone instead,
+push first and run `brew update` before reinstalling.
+
 ## Limitations
 
 - This is an unofficial wrapper. It is not affiliated with or endorsed by Google or YouTube.
