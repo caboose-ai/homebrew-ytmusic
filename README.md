@@ -63,6 +63,7 @@ To track the latest `main` instead of the tagged release: `brew install --HEAD y
 
 ```bash
 swift build
+swift test
 scripts/build-app.sh dist && open dist/YTMusic.app
 ```
 
@@ -71,6 +72,8 @@ The layout:
 - `Sources/YTMusic/AppDelegate.swift`: window, navigation policy, hide-on-close.
 - `Sources/YTMusic/PlayerBridge.swift`: injected page script, Now Playing info, remote commands.
 - `Sources/YTMusic/MainMenu.swift`: the main menu, including the Edit menu that ⌘V needs.
+- `Sources/YTMusic/StatusFilter.swift`: the NSFW word lists for the Slack status.
+- `Tests/YTMusicTests/StatusFilterTests.swift`: tests for the filter (`swift test`).
 - `scripts/build-app.sh`: builds the `.app` bundle, icon and ad-hoc signature.
 - `Formula/ytmusic.rb`: the Homebrew formula.
 

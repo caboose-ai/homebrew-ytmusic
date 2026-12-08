@@ -10,6 +10,11 @@ let package = Package(
         .executableTarget(
             name: "YTMusic",
             path: "Sources/YTMusic"
+        ),
+        .testTarget(
+            name: "YTMusicTests",
+            dependencies: ["YTMusic"],
+            path: "Tests/YTMusicTests"
         )
     ]
 )
