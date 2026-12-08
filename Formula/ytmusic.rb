@@ -1,8 +1,8 @@
 class Ytmusic < Formula
   desc "Tiny native YouTube Music wrapper for macOS, built from source"
   homepage "https://github.com/caboose-ai/homebrew-ytmusic"
-  url "https://github.com/caboose-ai/homebrew-ytmusic/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "cdab756aed9282c5ead1ccfa5d0a0737828dd4592b56c4566678d707c83e5e6a"
+  url "https://github.com/caboose-ai/homebrew-ytmusic/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "8def06708416c447a23de8ee321564ae5c6ab033eadb93f680132a40332e1756"
   license "MIT"
   head "https://github.com/caboose-ai/homebrew-ytmusic.git", branch: "main"
 
