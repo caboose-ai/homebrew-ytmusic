@@ -1,5 +1,11 @@
 # YT Music
 
+<!-- badges:start -->
+[![build](https://github.com/caboose-ai/homebrew-ytmusic/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/caboose-ai/homebrew-ytmusic/actions/workflows/build.yml)
+[![version](https://img.shields.io/github/v/tag/caboose-ai/homebrew-ytmusic?sort=semver&label=version)](https://github.com/caboose-ai/homebrew-ytmusic/tags)
+[![license](https://img.shields.io/github/license/caboose-ai/homebrew-ytmusic)](https://github.com/caboose-ai/homebrew-ytmusic/blob/main/LICENSE)
+<!-- badges:end -->
+
 A tiny native macOS wrapper around [YouTube Music](https://music.youtube.com). It is a plain AppKit window around a WKWebView, with no Electron. It adds media keys, Control Center and Now Playing support, and it keeps playing when you close the window.
 
 It is distributed as a Homebrew tap that **builds from source on your Mac**, so there is no notarized binary to download.
